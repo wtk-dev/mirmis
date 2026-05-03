@@ -1,0 +1,26 @@
+{
+  "name": "@mirmis/queue",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "worker": "tsx src/workers/index.ts",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "bullmq": "^5.12.0",
+    "ioredis": "^5.4.1",
+    "@mirmis/db": "workspace:*",
+    "@mirmis/connectors": "workspace:*",
+    "@mirmis/ai": "workspace:*",
+    "resend": "^3.3.0",
+    "crypto": "^1.0.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "@types/node": "^20.14.0",
+    "tsx": "^4.16.0"
+  }
+}

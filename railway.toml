@@ -1,0 +1,37 @@
+[build]
+builder = "NIXPACKS"
+
+[[services]]
+name = "web"
+source = "apps/web"
+
+[services.build]
+buildCommand = "pnpm build"
+startCommand = "pnpm start"
+
+[[services]]
+name = "mcp-server"
+source = "apps/mcp-server"
+
+[services.build]
+buildCommand = "pnpm build"
+startCommand = "pnpm start"
+
+[[services]]
+name = "worker"
+source = "."
+
+[services.build]
+buildCommand = "pnpm build"
+startCommand = "pnpm worker"
+
+[[services]]
+name = "scheduler"
+source = "."
+
+[services.build]
+buildCommand = "pnpm build"
+startCommand = "node packages/queue/dist/scheduler.js"
+
+[services.deploy]
+cronSchedule = "0 * * * *"

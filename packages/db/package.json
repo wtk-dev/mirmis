@@ -1,0 +1,27 @@
+{
+  "name": "@mirmis/db",
+  "version": "0.0.1",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./schema": "./dist/schema.js",
+    "./encryption": "./dist/encryption.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "type-check": "tsc --noEmit",
+    "migrate": "drizzle-kit push"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.31.4",
+    "postgres": "^3.4.4",
+    "nanoid": "^5.0.7"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.22.8",
+    "typescript": "^5.4.5",
+    "@types/node": "^20.14.0"
+  }
+}
